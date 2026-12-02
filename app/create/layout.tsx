@@ -1,12 +1,15 @@
+import { Stepper } from "@/components/steps/Stepper";
+import { StoreHydration } from "@/components/StoreHydration";
 import { PhoneFrame } from "@/components/ui/PhoneFrame";
 
 export default function CreateLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <StoreHydration />
       <main className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 lg:gap-10 lg:px-6 lg:py-10">
       {/* Steps */}
       <section className="w-full">
-        steps
+        <Stepper />
       </section>
 
       {/* Main content */}
