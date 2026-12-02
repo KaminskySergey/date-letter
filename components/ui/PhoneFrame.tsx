@@ -8,6 +8,7 @@ import type { OpeningId } from "@/const/openings";
 import { FogOpening } from "@/components/openings/FogOpening";
 import { RibbonOpening } from "@/components/openings/RibbonOpening";
 import { WarmOpening } from "@/components/openings/WarmOpening";
+import Sticker from "./Sticker";
 
  
 const covers = {
@@ -28,10 +29,14 @@ export function PhoneFrame() {
   return (
     <div className="flex w-72 flex-col items-center gap-4">
     <div className={cn("relative w-72 h-150 rounded-[45px] border-8 border-black")} style={{ background: gradient }}>
-        <div className="absolute inset-0 overflow-hidden rounded-[37px]">
-          {!isOpened && <Cover key={coverKey} onOpen={handleOpen} />}
-        </div>
+        {!isOpened &&<div className="absolute inset-0 overflow-hidden rounded-[37px]">
+           <Cover key={coverKey} onOpen={handleOpen} />
+        </div>}
 
+ {isOpened && <div className="flex flex-col items-center gap-4">
+        <Sticker  />
+        <p className="text-white font-bold text-center text-[24px]">Gehst du mit mir auf ein Date? ❤️</p>
+      </div>}
         <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-22.5 h-5.5 bg-zinc-900 rounded-full z-20">
         </div>
         
