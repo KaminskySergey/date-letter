@@ -1,6 +1,12 @@
-import { CloudFog, Heart, Ribbon } from "lucide-react";
+import { CloudFog, Heart, MailOpen, Ribbon } from "lucide-react";
 
 export const openings = [
+  {
+    id: "none",
+    name: "No Opening",
+    description: "The letter is shown right away.",
+    icon: MailOpen,
+  },
   {
     id: "ribbon",
     name: "Untie the Ribbon",

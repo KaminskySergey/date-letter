@@ -27,7 +27,7 @@ export function Stepper() {
                                     <span className={cn("flex h-10 w-10 items-center justify-center rounded-full border-2 font-bold transition-all", {
                                         "sunset-gradient-bg border-transparent text-white": isDone || isActive,
                                         "ring-4 ring-primary-fixed": isActive,
-                                        "border-outline-variant bg-white text-outline": !isDone && !isActive,
+                                        "border-line-strong bg-white text-outline": !isDone && !isActive,
                                     })}>
                                         {isDone ? <Check className="h-5 w-5" /> : index + 1}
                                     </span>

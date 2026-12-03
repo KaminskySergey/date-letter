@@ -1,0 +1,280 @@
+/* Animated background effects for the gradient themes (see components/ui/ThemeEffects.tsx).
+   Particles read per-instance values from CSS vars: --x, --y, --s, --d, --delay, --drift, --drift2, --o.
+   cqh units are relative to .fx-root, so motion scales with the frame size. */
+
+.fx-root {
+    container-type: size;
+    contain: strict;
+}
+
+.fx-layer {
+    position: absolute;
+    inset: 0;
+    animation: fx-in 0.8s ease forwards;
+}
+
+.fx-layer.fx-leaving {
+    animation: fx-out 0.8s ease forwards;
+}
+
+.fx-p {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    opacity: var(--o);
+    will-change: transform;
+    animation-duration: var(--d);
+    animation-delay: var(--delay);
+    animation-iteration-count: infinite;
+}
+
+.fx-fall,
+.fx-rise {
+    top: 0;
+    animation-timing-function: linear;
+}
+
+.fx-fall {
+    animation-name: fx-fall;
+}
+
+.fx-rise {
+    animation-name: fx-rise;
+}
+
+/* Neon Coral: petals and flowers */
+.fx-petal {
+    height: calc(var(--s) * 0.7);
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(135deg, #fff 0%, #ffd1dc 100%);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+}
+
+.fx-flower {
+    background: #fff;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg%3E%3Ccircle cx='12' cy='6' r='5'/%3E%3Ccircle cx='17.7' cy='10.1' r='5'/%3E%3Ccircle cx='15.5' cy='16.9' r='5'/%3E%3Ccircle cx='8.5' cy='16.9' r='5'/%3E%3Ccircle cx='6.3' cy='10.1' r='5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: calc(var(--o) * 0.8);
+}
+
+/* Peachy Pink: hearts and glowing particles */
+.fx-heart {
+    background: rgba(255, 255, 255, 0.85);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4 6.4 4c2.3 0 3.9 1.3 5.6 3.4C13.7 5.3 15.3 4 17.6 4c4.1 0 6 4.4 4.4 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.fx-glow {
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.7);
+    animation-name: fx-float, fx-pulse;
+    animation-timing-function: ease-in-out;
+    animation-direction: alternate;
+}
+
+/* Ocean Blue: bubbles */
+.fx-bubble {
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7) 0 12%, rgba(255, 255, 255, 0.08) 40%, transparent 70%);
+    animation-name: fx-bubble-rise;
+    animation-timing-function: ease-in;
+}
+
+/* Mint Turquoise: translucent circles */
+.fx-orb {
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 70%);
+    opacity: calc(var(--o) * 0.8);
+    translate: -50% -50%;
+    animation-name: fx-drift;
+    animation-timing-function: ease-in-out;
+    animation-direction: alternate;
+}
+
+/* Juicy Tangerine: sparks and fireflies */
+.fx-firefly {
+    border-radius: 50%;
+    background: #fff6c2;
+    box-shadow: 0 0 6px 2px rgba(255, 230, 120, 0.9), 0 0 14px 4px rgba(255, 190, 60, 0.45);
+    animation-name: fx-wander, fx-flicker;
+    animation-duration: var(--d), calc(var(--d) / 4);
+    animation-timing-function: ease-in-out;
+    animation-direction: alternate;
+}
+
+/* Purple Crimson: twinkling stars and magic dust */
+.fx-star {
+    background: #fff;
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    animation-name: fx-twinkle;
+    animation-timing-function: ease-in-out;
+}
+
+.fx-magic {
+    border-radius: 50%;
+    background: #ffd6f5;
+    box-shadow: 0 0 6px 2px rgba(255, 170, 240, 0.7);
+}
+
+/* Deep Graphite: aurora and faint stars */
+.fx-aurora {
+    left: -30%;
+    width: 160%;
+    height: 32%;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent 5%, rgba(56, 239, 125, 0.35) 30%, rgba(0, 180, 216, 0.3) 55%, rgba(168, 90, 255, 0.25) 75%, transparent 95%);
+    filter: blur(22px);
+    mix-blend-mode: screen;
+    opacity: 1;
+    animation-name: fx-aurora;
+    animation-timing-function: ease-in-out;
+    animation-direction: alternate;
+}
+
+.fx-aurora:nth-child(1) {
+    top: 4%;
+}
+
+.fx-aurora:nth-child(2) {
+    top: 16%;
+    animation-direction: alternate-reverse;
+    opacity: 0.7;
+}
+
+.fx-aurora:nth-child(3) {
+    top: 28%;
+    opacity: 0.5;
+}
+
+.fx-tiny-star {
+    border-radius: 50%;
+    background: #fff;
+    animation-name: fx-twinkle;
+    animation-timing-function: ease-in-out;
+}
+
+/* Neon Green: spores and waves */
+.fx-spore {
+    border-radius: 50%;
+    background: #eafff2;
+    box-shadow: 0 0 8px 2px rgba(180, 255, 210, 0.75);
+    animation-name: fx-wander, fx-pulse;
+    animation-duration: var(--d), calc(var(--d) / 3);
+    animation-timing-function: ease-in-out;
+    animation-direction: alternate;
+}
+
+.fx-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 18%;
+    will-change: transform;
+    animation: fx-wave linear infinite;
+}
+
+.fx-wave-back {
+    height: 22%;
+    fill: rgba(255, 255, 255, 0.08);
+    animation-duration: 18s;
+    animation-direction: reverse;
+}
+
+.fx-wave-front {
+    fill: rgba(255, 255, 255, 0.12);
+    animation-duration: 12s;
+}
+
+@keyframes fx-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fx-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes fx-fall {
+    0% { transform: translate3d(0, -10cqh, 0) rotate(0deg); }
+    25% { transform: translate3d(var(--drift), 20cqh, 0) rotate(90deg); }
+    50% { transform: translate3d(0, 50cqh, 0) rotate(180deg); }
+    75% { transform: translate3d(calc(var(--drift) * -1), 80cqh, 0) rotate(270deg); }
+    100% { transform: translate3d(0, 110cqh, 0) rotate(360deg); }
+}
+
+@keyframes fx-rise {
+    0% { transform: translate3d(0, 110cqh, 0); }
+    25% { transform: translate3d(var(--drift), 80cqh, 0); }
+    50% { transform: translate3d(0, 50cqh, 0); }
+    75% { transform: translate3d(calc(var(--drift) * -1), 20cqh, 0); }
+    100% { transform: translate3d(0, -10cqh, 0); }
+}
+
+@keyframes fx-bubble-rise {
+    0% { transform: translate3d(0, 110cqh, 0) scale(0.6); }
+    33% { transform: translate3d(var(--drift), 75cqh, 0) scale(0.8); }
+    66% { transform: translate3d(calc(var(--drift) * -1), 35cqh, 0) scale(0.95); }
+    100% { transform: translate3d(0, -10cqh, 0) scale(1.1); }
+}
+
+@keyframes fx-float {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(var(--drift2), var(--drift), 0); }
+}
+
+@keyframes fx-pulse {
+    from { opacity: calc(var(--o) * 0.3); }
+    to { opacity: var(--o); }
+}
+
+@keyframes fx-drift {
+    from { transform: translate3d(0, 0, 0) scale(0.9); }
+    to { transform: translate3d(var(--drift), var(--drift2), 0) scale(1.1); }
+}
+
+@keyframes fx-wander {
+    0% { transform: translate3d(0, 0, 0); }
+    33% { transform: translate3d(var(--drift), calc(var(--drift2) * 0.5), 0); }
+    66% { transform: translate3d(calc(var(--drift) * 0.3), var(--drift2), 0); }
+    100% { transform: translate3d(calc(var(--drift) * -0.5), calc(var(--drift2) * -0.4), 0); }
+}
+
+@keyframes fx-flicker {
+    0%, 40% { opacity: calc(var(--o) * 0.2); }
+    60%, 100% { opacity: var(--o); }
+}
+
+@keyframes fx-twinkle {
+    0%, 100% { opacity: calc(var(--o) * 0.2); transform: scale(0.6); }
+    50% { opacity: var(--o); transform: scale(1); }
+}
+
+@keyframes fx-aurora {
+    0% { transform: translate3d(-8%, 0, 0) skewY(-4deg) scaleY(0.8); }
+    50% { transform: translate3d(4%, 6%, 0) skewY(3deg) scaleY(1.15); }
+    100% { transform: translate3d(10%, -4%, 0) skewY(-2deg) scaleY(0.9); }
+}
+
+@keyframes fx-wave {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-root *,
+    .fx-layer {
+        animation: none !important;
+    }
+
+    /* Falling/rising particles have no sensible resting place, so hide them. */
+    .fx-fall,
+    .fx-rise,
+    .fx-leaving {
+        display: none;
+    }
+}

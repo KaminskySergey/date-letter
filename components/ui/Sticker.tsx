@@ -2,11 +2,15 @@
 
 import {Lottie} from "lottie-react";
 
-export default function Sticker() {
+interface ISticker {
+  src: string;
+}
+
+export default function Sticker({ src }: ISticker) {
   return (
     <div className="w-32 h-32">
       <Lottie
-        src={"/amimations/s1.json"}
+        src={src}
         loop
         autoplay
       />
